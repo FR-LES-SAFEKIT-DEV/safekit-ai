@@ -3,4 +3,6 @@ reports
 dist/
 sessions/
 build/*.whl
+build/LICENSE
+build/NOTICE    
 *.zip

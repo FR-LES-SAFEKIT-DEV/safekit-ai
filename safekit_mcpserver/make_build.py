@@ -90,7 +90,14 @@ def main() -> None:
         print(f"Copying {whl.name} -> build/")
         shutil.copy2(whl, dest)
 
-    # 5. Create safekit-mcpserver.zip from build/ contents
+    # 5. Copy license and attribution files into the distribution
+    for name in ("LICENSE", "NOTICE"):
+        source = ROOT / name
+        dest = BUILD_DIR / name
+        print(f"Copying {name} -> build/")
+        shutil.copy2(source, dest)
+
+    # 6. Create safekit-mcpserver.zip from build/ contents
     zip_path = ROOT / "safekit-mcpserver"
     shutil.make_archive(str(zip_path), "zip", root_dir=BUILD_DIR)
     print(f"Created {zip_path}.zip")

@@ -41,25 +41,28 @@ Supported hosts: VS Code, Claude Desktop, GitHub Copilot Desktop (see [Host conf
 
 Download on the host machine the `safekit-mcpserver.zip` that includes:
 
-- safekit_mcpserver-xxx.whl
-- safekit_vectorstore-xxx.whl
-- safekit_embedding-xxx.whl
-- safekit_jira-xxx.whl (optional, Jira tools)
-- INSTALL.md
-- INSTALL-vscode.md
-- INSTALL-claude.md
-- INSTALL-copilot-desktop.md
-- safekit-prompt.md
+- `safekit_mcpserver-<server-version>-py3-none-any.whl`
+- `safekit_embedding-<embedding-version>-py3-none-any.whl`
+- `INSTALL.md` and the host-specific installation guides
+- `AGENTS.md` (optional SafeKit Agent instructions)
+- `LICENSE` and `NOTICE`
+
+Replace the version placeholders in the commands below with the versions in
+the wheel filenames included in the ZIP. The two package versions may differ.
 
 ## Installation
 
 From the directory containing the `.whl` files:
 
 ```
-uv tool install --python 3.14 ./safekit_mcpserver-xxx.whl --with ./safekit_embedding-xxx.whl
+uv tool install --python 3.14 ./safekit_mcpserver-<server-version>-py3-none-any.whl --with ./safekit_embedding-<embedding-version>-py3-none-any.whl
 ```
 
-To enable Jira tools, add `--with ./safekit_jira-xxx.whl`. Without it, the server starts with Jira tools disabled.
+Jira tools are not included in this archive, and this build does not produce a
+`safekit_jira` wheel. If you have been provided with a compatible Jira wheel
+separately, add it with `--with ./safekit_jira-<version>.whl` and configure
+`JIRA_BASE_URL`, `JIRA_EMAIL`, and `JIRA_API_TOKEN`. Jira tools remain disabled
+unless the package is installed and all three credentials are configured.
 
 This installs the `safekit-mcpserver` command globally in `~/.local/bin/` (Linux) or `%USERPROFILE%\.local\bin\` (Windows).
 
@@ -73,7 +76,7 @@ uv tool update-shell
 ## Update
 
 ```
-uv tool install --force --python 3.14 ./safekit_mcpserver-xxx.whl --with ./safekit_embedding-xxx.whl
+uv tool install --force --python 3.14 ./safekit_mcpserver-<server-version>-py3-none-any.whl --with ./safekit_embedding-<embedding-version>-py3-none-any.whl
 ```
 
 ## Uninstall

@@ -5,10 +5,19 @@ Download and install: [GitHub Copilot Desktop](https://github.com/github/app)
 ## Stdio transport
 
 The host starts and stops the MCP server automatically. No separate process to manage.
-*At the time of this writing, stdio handshake may fail. If it is the case, use http transport*
-1. Start GitHub Copilot Desktop, click on **Settings** (lower left icon).
-2. Click on **MCP Servers**.
-3. Add a custom server: select **Local**, set Command to `safekit-mcpserver --stdio`.
+_At the time of this writing, stdio handshake may fail. If it does, use HTTP transport._
+
+1. Start GitHub Copilot Desktop, click on **Customize** (lower left icon).
+2. Click on **Add** and select **MCP Servers**.
+3. Add a custom server
+
+- Server type: `Local`
+- Command: `safekit-mcpserver`
+  **Note**: If `safekit-mcpserver` is not found, use the full path:
+  - Windows: `C:\Users\<user>\.local\bin\safekit-mcpserver.exe`
+  - Linux: `/home/<user>/.local/bin/safekit-mcpserver`
+
+- Argument: `--stdio`
 
 The configuration file is located at `~/.copilot/mcp-config.json`:
 
@@ -24,11 +33,6 @@ The configuration file is located at `~/.copilot/mcp-config.json`:
   }
 }
 ```
-
-**Note**: If `safekit-mcpserver` is not found, use the full path:
-
-- Windows: `C:\Users\<user>\.local\bin\safekit-mcpserver.exe`
-- Linux: `/home/<user>/.local/bin/safekit-mcpserver`
 
 ---
 
@@ -86,6 +90,6 @@ Only include the variables you need. For HTTP transport, set them before startin
 
 ## AGENTS.md (optional)
 
-The file `AGENTS.md` contains instructions that configures the AI assistant as **SafeKit Agent** — with SafeKit-specific terminology, answering conventions, and mandatory disclaimer.
+The file [AGENTS.md](AGENTS.md) contains instructions that configure the AI assistant as **SafeKit Agent** — with SafeKit-specific terminology, answering conventions, and a mandatory disclaimer.
 
 Copy `AGENTS.md` at the root of your workspace. Copilot Desktop loads this file automatically and applies it as custom instructions to every conversation.

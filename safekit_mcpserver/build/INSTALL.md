@@ -11,7 +11,21 @@ The server supports two transports:
 
 Supported hosts: VS Code, Claude Desktop, GitHub Copilot Desktop (see [Host configuration](#host-configuration)).
 
-> **Security and data protection** — You are solely responsible for installing and securing the server (network exposure, TLS, credentials) and for the data it processes. SafeKit snapshots, logs and traces may contain sensitive or personal data (host names, IP addresses, user names, application data): anonymize them before analysis and avoid sending confidential data to third-party AI services.
+## Security and data protection
+
+This software is provided "as is", under the terms of the Apache License 2.0. The user is solely responsible for:
+
+- installing and running the MCP server, and securing it (network exposure, TLS, access control, protection of the `SAFEKIT_APIKEY` and `JIRA_API_TOKEN` credentials);
+- the data processed through the server, in particular SafeKit snapshots, logs and traces, which may contain sensitive or personal data (host names, IP addresses, user names, application data);
+- compliance with applicable regulations (such as the GDPR) and with the terms of use of the AI assistant or language model that receives the tools' output.
+
+We recommend anonymizing snapshots and logs (removing or masking host names, IP addresses, user names and customer data) before analyzing them, and avoiding sending confidential data to third-party AI services.
+
+## Trademarks
+
+SafeKit™ is an Eviden® product. Eviden is a registered trademark. All other trademarks are the property of their respective owners.
+
+The Apache License 2.0 that covers this software grants no trademark rights: the names and logos "SafeKit" and "Eviden" are protected trademarks, and no right to use them is granted, other than to describe the origin of this software accurately.
 
 ## Prerequisites
 
@@ -29,12 +43,6 @@ Supported hosts: VS Code, Claude Desktop, GitHub Copilot Desktop (see [Host conf
   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
   ```
 
-  Or, if Python is already installed:
-
-  ```
-  pip install uv
-  ```
-
   Note: Python 3.14 is required but `uv` will download and manage it automatically if not already present.
 
 ## Download
@@ -43,8 +51,8 @@ Download on the host machine the `safekit-mcpserver.zip` that includes:
 
 - `safekit_mcpserver-<server-version>-py3-none-any.whl`
 - `safekit_embedding-<embedding-version>-py3-none-any.whl`
-- `INSTALL.md` and the host-specific installation guides
-- `AGENTS.md` (optional SafeKit Agent instructions)
+- [INSTALL.md](INSTALL.md) and the host-specific installation guides
+- [AGENTS.md](AGENTS.md) (optional SafeKit Agent instructions)
 - `LICENSE` and `NOTICE`
 
 Replace the version placeholders in the commands below with the versions in
@@ -115,7 +123,7 @@ uv cache clean
   safekit-mcpserver
   ```
 
-  The server listens on `http://localhost:8000/mcp` by default. See the settings section below to change the port or enable HTTPS.
+  The server binds to all network interfaces (`0.0.0.0:8000`) by default. Connect to it locally at `http://localhost:8000/mcp`. See the settings section below to change the port or enable HTTPS.
 
 ---
 
@@ -125,7 +133,7 @@ See the configuration guide for your MCP host:
 
 - [INSTALL-vscode.md](INSTALL-vscode.md) — VS Code (GitHub Copilot)
 - [INSTALL-claude.md](INSTALL-claude.md) — Claude Desktop
-- [INSTALL-copilot-desktop.md](INSTALL-copilot-desktop.md) — GitHub Copilot Desktop
+- [INSTALL-github-copilot-desktop.md](INSTALL-github-copilot-desktop.md) — GitHub Copilot Desktop
 
 ---
 
@@ -173,27 +181,27 @@ reports the retained recovery directory. No fixed archive-size limits apply.
 
 ### HTTP transport (optional)
 
-| Variable           | Description                                                                |
-| ------------------ | -------------------------------------------------------------------------- |
-| `SAFEKIT_MCP_PORT` | Listening port, e.g. `9090` (default `8000`)                               |
-| `SSL_CERTFILE`     | Path to the TLS certificate file, e.g. `/path/to/cert.pem` (enables HTTPS) |
-| `SSL_KEYFILE`      | Path to the TLS private key file, e.g. `/path/to/key.pem` (enables HTTPS)  |
+| Variable | Description |
+| --- | --- |
+| `SAFEKIT_MCP_PORT` | Listening port, e.g. `9090` (default `8000`) |
+| `SSL_CERTFILE` | Path to the TLS certificate file, e.g. `/path/to/cert.pem` (enables HTTPS) |
+| `SSL_KEYFILE` | Path to the TLS private key file, e.g. `/path/to/key.pem` (enables HTTPS) |
 
 ### Additional tools: SafeKit node connection (optional)
 
 These variables enable tools to interact with a SafeKit node (module control, log retrieval, state monitoring, etc.):
 
-| Variable         | Description                                                                                                                                                                                                          |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SAFEKIT_URL`    | Base URL of the SafeKit web console, e.g. `http://safekit-server:9010` or `https://safekit-server:9453`                                                                                                              |
-| `SAFEKIT_APIKEY` | API key for authentication (generate with procedure described in [section 10.9.5.2](https://safekit.eviden.com/products/high-availability-software-for-application-clustering/safekit-user-guide-82/#_Toc231370125)) |
+| Variable | Description |
+| --- | --- |
+| `SAFEKIT_URL` | Base URL of the SafeKit web console, e.g. `http://safekit-server:9010` or `https://safekit-server:9453` |
+| `SAFEKIT_APIKEY` | API key for authentication; see [section 10.9.5.2](https://safekit.eviden.com/resources/safekit-user-guide-82/#Advancedadmin) |
 
 ### Additional tools: Jira integration (optional)
 
 These variables enable tools to search Jira issues:
 
-| Variable         | Description                                                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `JIRA_BASE_URL`  | Base URL of the Jira instance, e.g. `https://your-company.atlassian.net`                                                 |
-| `JIRA_EMAIL`     | Email used for Jira API authentication, e.g. `user@example.com`                                                     |
-| `JIRA_API_TOKEN` | API token (generate from [Atlassian account settings](https://id.atlassian.com/manage-profile/security/api-tokens)) |
+| Variable | Description |
+| --- | --- |
+| `JIRA_BASE_URL` | Base URL of the Jira instance, e.g. `https://your-company.atlassian.net` |
+| `JIRA_EMAIL` | Email used for Jira API authentication, e.g. `user@example.com` |
+| `JIRA_API_TOKEN` | API token from [Atlassian account settings](https://id.atlassian.com/manage-profile/security/api-tokens) |

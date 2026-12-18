@@ -23,12 +23,14 @@ The file location depends on the installation:
 - In Linux: `~/.config/claude/claude_desktop_config.json`
 
 ```json
+{
   "mcpServers": {
     "safekit-mcpserver": {
       "command": "safekit-mcpserver",
       "args": ["--stdio"]
     }
   }
+}
 ```
 
 **Note**: If `safekit-mcpserver` is not found, use the full path:
@@ -36,7 +38,7 @@ The file location depends on the installation:
 - Windows: `C:\Users\<user>\.local\bin\safekit-mcpserver.exe`
 - Linux: `/home/<user>/.local/bin/safekit-mcpserver`
 
-**Note**: after modifying `claude_desktop_config.json`, Claude Desktop may not pick up the changes immediately. Kill all remaining Claude processes (Task Manager on Windows, `pkill claude` on Linux), then relaunch Claude Desktop.
+**Note**: After modifying `claude_desktop_config.json`, Claude Desktop may not pick up the changes immediately. Kill all remaining Claude processes (Task Manager on Windows, `pkill claude` on Linux), then relaunch Claude Desktop.
 
 ---
 
@@ -91,6 +93,6 @@ Only include the variables you need. For HTTP transport, set them before startin
 
 ## AGENTS.md (optional)
 
-The file `AGENTS.md` contains instructions that configures the AI assistant as **SafeKit Agent** — with SafeKit-specific terminology, answering conventions, and mandatory disclaimer.
+The file [AGENTS.md](AGENTS.md) contains instructions that configure the AI assistant as **SafeKit Agent** — with SafeKit-specific terminology, answering conventions, and a mandatory disclaimer.
 
 Copy `AGENTS.md` at the root of your workspace. Claude Desktop/Code loads this file automatically and applies it as custom instructions to every conversation.

@@ -4,7 +4,7 @@
 
 The host starts and stops the MCP server automatically. No separate process to manage.
 
-Create or edit `.mcp.json` at the root of your workspace`.
+Create or edit `.mcp.json` at the root of your workspace.
 
 ```json
 {
@@ -78,10 +78,6 @@ Only include the variables you need. For HTTP transport, set them before startin
 
 ## AGENTS.md (optional)
 
-The file `AGENTS.md` contains instructions that configures the AI assistant as **SafeKit Agent** — with SafeKit-specific terminology, answering conventions, and mandatory disclaimer.
+The file [AGENTS.md](AGENTS.md) contains instructions that configure the AI assistant as **SafeKit Agent** — with SafeKit-specific terminology, answering conventions, and a mandatory disclaimer.
 
 Copy `AGENTS.md` at the root of your workspace. VS Code Copilot Chat loads this file automatically and applies it as custom instructions to every conversation.
-
-```
-
-```
